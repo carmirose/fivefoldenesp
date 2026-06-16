@@ -65,6 +65,15 @@
   .score-fill{height:100%;border-radius:100px;transition:width .8s ease}
   .score-desc{font-size:13px;color:#7a6050;line-height:1.5}
   .reset-wrap{text-align:center;margin-top:1.5rem}
+
+  /* Roles explanation */
+  .roles-section{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e0d5c8}
+  .roles-heading{font-size:18px;font-weight:600;margin-bottom:.5rem;color:#1c1009}
+  .roles-intro{font-size:13px;color:#7a6050;line-height:1.65;margin-bottom:1.5rem}
+  .role-item{margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid #f0e8e0}
+  .role-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .role-name{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;margin-bottom:.5rem}
+  .role-full-desc{font-size:13px;color:#7a6050;line-height:1.65}
 </style>
 </head>
 <body>
@@ -125,11 +134,21 @@ const qTexts = [
 const questions = qTexts.map((text, i) => ({ id: i+1, text, cat: cats[i % 5] }));
 
 const M = {
-  Pastor:      { icon:"ti-heart",    color:"#D85A30", desc:"Cuida y protege al rebaño. Compasivo y siempre presente para las personas." },
-  Maestro:     { icon:"ti-book",     color:"#2E6BBF", desc:"Ama estudiar y enseñar la Palabra. Ayuda a otros a entender la verdad de Dios." },
-  Evangelista: { icon:"ti-world",    color:"#3D8B3D", desc:"Apasionado por alcanzar a los perdidos. Comparte las buenas nuevas con todos." },
-  Profeta:     { icon:"ti-eye",      color:"#7B5EA7", desc:"Oye la voz de Dios. Muy sensible al mundo espiritual y al corazón de Dios." },
-  Apóstol:     { icon:"ti-building", color:"#A0762A", desc:"Visionario y pionero. Establece y equipa para la obra del ministerio." },
+  Pastor:      { icon:"ti-heart",    color:"#D85A30", desc:"Cuida y protege al rebaño. Compasivo y siempre presente para las personas.",
+                 roleTitle:"Soul Healers",    fullDesc:"People who score highest with a Pastoral position are Soul Healers* in the Kingdom of God. They are instrumental in guiding people through brokenness back to wholeness and healing their soul from wounds that keep them where they are. They create a safe atmosphere of family and belonging. They bring fun and enjoyment to God's ministry and allow people to feel like they are part of a greater family.",
+                 listen:"Listen to a message preached by Eric Knopf on the role of the Pastor." },
+  Maestro:     { icon:"ti-book",     color:"#2E6BBF", desc:"Ama estudiar y enseñar la Palabra. Ayuda a otros a entender la verdad de Dios.",
+                 roleTitle:"Light Givers",    fullDesc:"People who score highest with a Teaching Position are Light Givers* in the Kingdom of God. They make the truth and knowledge about God accessible to all. They have an ability for breaking confusion and misinformation. They are strategic in helping people know the truth of God and also how it applies to their own life.",
+                 listen:"Listen to a message preached by Eric Knopf on the role of the Teacher." },
+  Evangelista: { icon:"ti-world",    color:"#3D8B3D", desc:"Apasionado por alcanzar a los perdidos. Comparte las buenas nuevas con todos.",
+                 roleTitle:"Story Tellers",   fullDesc:"People who score highest with an Evangelist position are Story Tellers* in the Kingdom of God. They make the stories of Jesus's remarkable goodness and love famous. They are the carrier of good news and partner with Jesus in celebrating people's transformation. They stir curiosity and desire to know Jesus. Their life is a living invitation to all to join the Family of God.",
+                 listen:"Listen to a message preached by Eric Knopf on the role of the Evangelist." },
+  Profeta:     { icon:"ti-eye",      color:"#7B5EA7", desc:"Oye la voz de Dios. Muy sensible al mundo espiritual y al corazón de Dios.",
+                 roleTitle:"Heart Revealers", fullDesc:"People who score highest with a Prophetic position are Heart Revealers* in the Kingdom of God. They are effective in revealing God's heart for His people wherever they go. They can accurately discern God's heart for a situation. They help people experience God's voice for the very first time and help them develop hearing the voice of God in their own life.",
+                 listen:"Listen to a message preached by Eric Knopf on the role of the Prophet." },
+  Apóstol:     { icon:"ti-building", color:"#A0762A", desc:"Visionario y pionero. Establece y equipa para la obra del ministerio.",
+                 roleTitle:"Dream Awakeners", fullDesc:"People who score highest with an Apostolic position are Dream Awakeners* in the Kingdom of God. They awaken people to their God designed potential. They are instrumental in people discovering who they really are, and walking alongside them to get there. They forge new paths in the Kingdom and are a catalyst for change wherever they go.",
+                 listen:"Listen to a message preached by Eric Knopf on the role of the Apostle." },
 };
 
 const PER_PAGE = 5;
@@ -259,6 +278,19 @@ function renderResults() {
             <p class="score-desc">${m.desc}</p>
           </div>`;
       }).join('')}
+
+      <div class="roles-section">
+        <h2 class="roles-heading">What do the Various Roles Mean?</h2>
+        <p class="roles-intro">The various giftings have distinct attributes, ramifications and responsibilities. The conclusion of the test produces a detailed list and explanation for the dominant role. Here are shortened descriptions for each of the roles.</p>
+        ${cats.map(cat => {
+          const m = M[cat];
+          return `
+            <div class="role-item">
+              <div class="role-name" style="color:${m.color}"><i class="ti ${m.icon}"></i>${cat} — ${m.roleTitle}</div>
+              <p class="role-full-desc">${m.fullDesc}</p>
+            </div>`;
+        }).join('')}
+      </div>
 
       <div class="reset-wrap">
         <button class="btn" onclick="answers={};page=1;goStep('intro')">
