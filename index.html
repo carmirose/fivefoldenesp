@@ -135,20 +135,15 @@ const questions = qTexts.map((text, i) => ({ id: i+1, text, cat: cats[i % 5] }))
 
 const M = {
   Pastor:      { icon:"ti-heart",    color:"#D85A30", desc:"Cuida y protege al rebaño. Compasivo y siempre presente para las personas.",
-                 roleTitle:"Soul Healers",    fullDesc:"People who score highest with a Pastoral position are Soul Healers* in the Kingdom of God. They are instrumental in guiding people through brokenness back to wholeness and healing their soul from wounds that keep them where they are. They create a safe atmosphere of family and belonging. They bring fun and enjoyment to God's ministry and allow people to feel like they are part of a greater family.",
-                 listen:"Listen to a message preached by Eric Knopf on the role of the Pastor." },
+                 roleTitle:"Sanadores del Alma",       fullDesc:"Las personas que obtienen el puntaje más alto en la posición Pastoral son Sanadores del Alma* en el Reino de Dios. Son fundamentales para guiar a las personas a través del quebrantamiento de vuelta a la plenitud, sanando su alma de las heridas que las mantienen donde están. Crean una atmósfera segura de familia y pertenencia. Traen alegría y disfrute al ministerio de Dios y permiten que las personas se sientan parte de una familia más grande." },
   Maestro:     { icon:"ti-book",     color:"#2E6BBF", desc:"Ama estudiar y enseñar la Palabra. Ayuda a otros a entender la verdad de Dios.",
-                 roleTitle:"Light Givers",    fullDesc:"People who score highest with a Teaching Position are Light Givers* in the Kingdom of God. They make the truth and knowledge about God accessible to all. They have an ability for breaking confusion and misinformation. They are strategic in helping people know the truth of God and also how it applies to their own life.",
-                 listen:"Listen to a message preached by Eric Knopf on the role of the Teacher." },
+                 roleTitle:"Dadores de Luz",           fullDesc:"Las personas que obtienen el puntaje más alto en la posición de Maestro son Dadores de Luz* en el Reino de Dios. Hacen accesible la verdad y el conocimiento sobre Dios para todos. Tienen la capacidad de disipar la confusión y la desinformación. Son estratégicos para ayudar a las personas a conocer la verdad de Dios y cómo esta se aplica a su propia vida." },
   Evangelista: { icon:"ti-world",    color:"#3D8B3D", desc:"Apasionado por alcanzar a los perdidos. Comparte las buenas nuevas con todos.",
-                 roleTitle:"Story Tellers",   fullDesc:"People who score highest with an Evangelist position are Story Tellers* in the Kingdom of God. They make the stories of Jesus's remarkable goodness and love famous. They are the carrier of good news and partner with Jesus in celebrating people's transformation. They stir curiosity and desire to know Jesus. Their life is a living invitation to all to join the Family of God.",
-                 listen:"Listen to a message preached by Eric Knopf on the role of the Evangelist." },
+                 roleTitle:"Narradores de Historias",  fullDesc:"Las personas que obtienen el puntaje más alto en la posición de Evangelista son Narradores de Historias* en el Reino de Dios. Hacen famosas las historias de la bondad y el amor extraordinario de Jesús. Son portadores de buenas noticias y se asocian con Jesús para celebrar la transformación de las personas. Despiertan la curiosidad y el deseo de conocer a Jesús. Su vida es una invitación viva para que todos se unan a la Familia de Dios." },
   Profeta:     { icon:"ti-eye",      color:"#7B5EA7", desc:"Oye la voz de Dios. Muy sensible al mundo espiritual y al corazón de Dios.",
-                 roleTitle:"Heart Revealers", fullDesc:"People who score highest with a Prophetic position are Heart Revealers* in the Kingdom of God. They are effective in revealing God's heart for His people wherever they go. They can accurately discern God's heart for a situation. They help people experience God's voice for the very first time and help them develop hearing the voice of God in their own life.",
-                 listen:"Listen to a message preached by Eric Knopf on the role of the Prophet." },
+                 roleTitle:"Reveladores del Corazón",  fullDesc:"Las personas que obtienen el puntaje más alto en la posición Profética son Reveladores del Corazón* en el Reino de Dios. Son efectivos revelando el corazón de Dios para su pueblo dondequiera que vayan. Pueden discernir con precisión el corazón de Dios para una situación. Ayudan a las personas a experimentar la voz de Dios por primera vez y las acompañan en el desarrollo de ese oído espiritual en su propia vida." },
   Apóstol:     { icon:"ti-building", color:"#A0762A", desc:"Visionario y pionero. Establece y equipa para la obra del ministerio.",
-                 roleTitle:"Dream Awakeners", fullDesc:"People who score highest with an Apostolic position are Dream Awakeners* in the Kingdom of God. They awaken people to their God designed potential. They are instrumental in people discovering who they really are, and walking alongside them to get there. They forge new paths in the Kingdom and are a catalyst for change wherever they go.",
-                 listen:"Listen to a message preached by Eric Knopf on the role of the Apostle." },
+                 roleTitle:"Despertadores de Sueños",  fullDesc:"Las personas que obtienen el puntaje más alto en la posición Apostólica son Despertadores de Sueños* en el Reino de Dios. Despiertan a las personas hacia su potencial diseñado por Dios. Son fundamentales para que las personas descubran quiénes realmente son, y las acompañan en el camino hacia lograrlo. Abren nuevos caminos en el Reino y son un catalizador de cambio dondequiera que van." },
 };
 
 const PER_PAGE = 5;
@@ -280,8 +275,8 @@ function renderResults() {
       }).join('')}
 
       <div class="roles-section">
-        <h2 class="roles-heading">What do the Various Roles Mean?</h2>
-        <p class="roles-intro">The various giftings have distinct attributes, ramifications and responsibilities. The conclusion of the test produces a detailed list and explanation for the dominant role. Here are shortened descriptions for each of the roles.</p>
+        <h2 class="roles-heading">¿Qué significan los diferentes roles?</h2>
+        <p class="roles-intro">Los diferentes dones tienen atributos, ramificaciones y responsabilidades distintas. Al concluir el test se genera una explicación detallada para el rol dominante. Aquí hay descripciones resumidas para cada uno de los roles.</p>
         ${cats.map(cat => {
           const m = M[cat];
           return `
